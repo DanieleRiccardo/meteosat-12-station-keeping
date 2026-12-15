@@ -1,0 +1,226 @@
+%General Mission Analysis Tool(GMAT) Script
+%Created: 2026-09-15 21:12:24
+
+
+%----------------------------------------
+%---------- Spacecraft
+%----------------------------------------
+
+Create Spacecraft GEOsat;
+GEOsat.DateFormat = UTCGregorian;
+GEOsat.Epoch = '04 Dec 2024 00:00:00.000';
+GEOsat.CoordinateSystem = EarthTODEq;
+GEOsat.DisplayStateType = Keplerian;
+GEOsat.SMA = 42164.16899999984;
+GEOsat.ECC = 0.04999999999999954;
+GEOsat.INC = 9.999999999999975;
+GEOsat.RAAN = 73.30000000012807;
+GEOsat.AOP = 1.207418269725733e-06;
+GEOsat.TA = 360;
+GEOsat.DryMass = 1760;
+GEOsat.Cd = 2.2;
+GEOsat.Cr = 1.4;
+GEOsat.DragArea = 15;
+GEOsat.SRPArea = 25;
+GEOsat.SPADDragScaleFactor = 1;
+GEOsat.SPADSRPScaleFactor = 1;
+GEOsat.AtmosDensityScaleFactor = 1;
+GEOsat.ExtendedMassPropertiesModel = 'None';
+GEOsat.NAIFId = -10000001;
+GEOsat.NAIFIdReferenceFrame = -9000001;
+GEOsat.OrbitColor = Red;
+GEOsat.TargetColor = Teal;
+GEOsat.OrbitErrorCovariance = [ 1e+70 0 0 0 0 0 ; 0 1e+70 0 0 0 0 ; 0 0 1e+70 0 0 0 ; 0 0 0 1e+70 0 0 ; 0 0 0 0 1e+70 0 ; 0 0 0 0 0 1e+70 ];
+GEOsat.CdSigma = 1e+70;
+GEOsat.CrSigma = 1e+70;
+GEOsat.Id = 'SatId';
+GEOsat.Attitude = CoordinateSystemFixed;
+GEOsat.SPADSRPInterpolationMethod = Bilinear;
+GEOsat.SPADSRPScaleFactorSigma = 1e+70;
+GEOsat.SPADDragInterpolationMethod = Bilinear;
+GEOsat.SPADDragScaleFactorSigma = 1e+70;
+GEOsat.AtmosDensityScaleFactorSigma = 1e+70;
+GEOsat.ModelFile = 'aura.3ds';
+GEOsat.ModelOffsetX = 0;
+GEOsat.ModelOffsetY = 0;
+GEOsat.ModelOffsetZ = 0;
+GEOsat.ModelRotationX = 0;
+GEOsat.ModelRotationY = 0;
+GEOsat.ModelRotationZ = 0;
+GEOsat.ModelScale = 1;
+GEOsat.AttitudeDisplayStateType = 'Quaternion';
+GEOsat.AttitudeRateDisplayStateType = 'AngularVelocity';
+GEOsat.AttitudeCoordinateSystem = EarthMJ2000Eq;
+GEOsat.EulerAngleSequence = '321';
+
+
+
+
+
+%----------------------------------------
+%---------- ForceModels
+%----------------------------------------
+
+Create ForceModel DefaultProp_ForceModel;
+DefaultProp_ForceModel.CentralBody = Earth;
+DefaultProp_ForceModel.PrimaryBodies = {Earth};
+DefaultProp_ForceModel.Drag = None;
+DefaultProp_ForceModel.SRP = Off;
+DefaultProp_ForceModel.RelativisticCorrection = Off;
+DefaultProp_ForceModel.ErrorControl = RSSStep;
+DefaultProp_ForceModel.GravityField.Earth.Degree = 0;
+DefaultProp_ForceModel.GravityField.Earth.Order = 0;
+DefaultProp_ForceModel.GravityField.Earth.StmLimit = 100;
+DefaultProp_ForceModel.GravityField.Earth.PotentialFile = 'JGM2.cof';
+DefaultProp_ForceModel.GravityField.Earth.TideModel = 'None';
+
+%----------------------------------------
+%---------- Propagators
+%----------------------------------------
+
+Create Propagator DefaultProp;
+DefaultProp.FM = DefaultProp_ForceModel;
+DefaultProp.Type = RungeKutta89;
+DefaultProp.InitialStepSize = 60;
+DefaultProp.Accuracy = 9.999999999999999e-12;
+DefaultProp.MinStep = 0.001;
+DefaultProp.MaxStep = 300;
+DefaultProp.MaxStepAttempts = 50;
+DefaultProp.StopIfAccuracyIsViolated = true;
+
+%----------------------------------------
+%---------- Coordinate Systems
+%----------------------------------------
+
+Create CoordinateSystem EarthTODEq;
+EarthTODEq.Origin = Earth;
+EarthTODEq.Axes = TODEq;
+
+%----------------------------------------
+%---------- Subscribers
+%----------------------------------------
+
+Create OpenFramesInterface DefaultOrbitView;
+DefaultOrbitView.SolverIterations = Current;
+DefaultOrbitView.UpperLeft = [ -0.02235294117647059 0.34375 ];
+DefaultOrbitView.Size = [ 0.591764705882353 0.6196120689655172 ];
+DefaultOrbitView.RelativeZOrder = 244;
+DefaultOrbitView.Maximized = false;
+DefaultOrbitView.Add = {GEOsat, Earth};
+DefaultOrbitView.View = {DefaultOrbitView_View};
+DefaultOrbitView.CoordinateSystem = EarthMJ2000Eq;
+DefaultOrbitView.DrawObject = [ true true ];
+DefaultOrbitView.DrawTrajectory = [ true true ];
+DefaultOrbitView.DrawAxes = [ false false ];
+DefaultOrbitView.DrawXYPlane = [ false false ];
+DefaultOrbitView.DrawLabel = [ true true ];
+DefaultOrbitView.DrawUsePropLabel = [ false false ];
+DefaultOrbitView.DrawCenterPoint = [ true true ];
+DefaultOrbitView.DrawEndPoints = [ true true ];
+DefaultOrbitView.DrawVelocity = [ false false ];
+DefaultOrbitView.DrawGrid = [ false false ];
+DefaultOrbitView.DrawLineWidth = [ 2 2 ];
+DefaultOrbitView.DrawMarkerSize = [ 10 10 ];
+DefaultOrbitView.DrawFontSize = [ 20 20 ];
+DefaultOrbitView.Axes = On;
+DefaultOrbitView.AxesLength = 12756.2726;
+DefaultOrbitView.AxesLabels = On;
+DefaultOrbitView.FrameLabel = Off;
+DefaultOrbitView.XYPlane = On;
+DefaultOrbitView.EclipticPlane = Off;
+DefaultOrbitView.EnableStars = On;
+DefaultOrbitView.StarCatalog = 'inp_StarsHYGv3.txt';
+DefaultOrbitView.StarCount = 40000;
+DefaultOrbitView.MinStarMag = -2;
+DefaultOrbitView.MaxStarMag = 6;
+DefaultOrbitView.MinStarPixels = 1;
+DefaultOrbitView.MaxStarPixels = 10;
+DefaultOrbitView.MinStarDimRatio = 0.5;
+DefaultOrbitView.ShowPlot = true;
+DefaultOrbitView.ShowToolbar = true;
+DefaultOrbitView.SolverIterLastN = 1;
+DefaultOrbitView.ShowVR = false;
+DefaultOrbitView.PlaybackTimeScale = 3600;
+DefaultOrbitView.MultisampleAntiAliasing = On;
+DefaultOrbitView.MSAASamples = 2;
+DefaultOrbitView.DrawFontPosition = {'Top-Right', 'Top-Right'};
+
+Create GroundTrack DefaultGroundTrackPlot;
+DefaultGroundTrackPlot.SolverIterations = Current;
+DefaultGroundTrackPlot.UpperLeft = [ -0.01352941176470588 0.001077586206896552 ];
+DefaultGroundTrackPlot.Size = [ 0.5005882352941177 0.4504310344827586 ];
+DefaultGroundTrackPlot.RelativeZOrder = 141;
+DefaultGroundTrackPlot.Maximized = false;
+DefaultGroundTrackPlot.CentralBody = Earth;
+DefaultGroundTrackPlot.Add = {GEOsat};
+DefaultGroundTrackPlot.DataCollectFrequency = 1;
+DefaultGroundTrackPlot.UpdatePlotFrequency = 50;
+DefaultGroundTrackPlot.NumPointsToRedraw = 0;
+DefaultGroundTrackPlot.MaxPlotPoints = 20000;
+DefaultGroundTrackPlot.ShowPlot = true;
+
+Create XYPlot Lat_plot;
+Lat_plot.SolverIterations = Current;
+Lat_plot.UpperLeft = [ -0.002352941176470588 0.4665948275862069 ];
+Lat_plot.Size = [ 0.5005882352941177 0.4504310344827586 ];
+Lat_plot.RelativeZOrder = 256;
+Lat_plot.Maximized = false;
+Lat_plot.XVariable = GEOsat.ElapsedDays;
+Lat_plot.YVariables = {GEOsat.Earth.Latitude};
+Lat_plot.ShowGrid = true;
+Lat_plot.ShowPlot = true;
+
+Create XYPlot Lon_plot;
+Lon_plot.SolverIterations = Current;
+Lon_plot.UpperLeft = [ 0.4888235294117647 0.005387931034482759 ];
+Lon_plot.Size = [ 0.5005882352941177 0.4504310344827586 ];
+Lon_plot.RelativeZOrder = 61;
+Lon_plot.Maximized = false;
+Lon_plot.XVariable = GEOsat.ElapsedDays;
+Lon_plot.YVariables = {GEOsat.Earth.Longitude};
+Lon_plot.ShowGrid = true;
+Lon_plot.ShowPlot = true;
+
+Create ReportFile ReportFile1;
+ReportFile1.SolverIterations = Current;
+ReportFile1.UpperLeft = [ 0.43 0.6077586206896551 ];
+ReportFile1.Size = [ 0.5547058823529412 0.4547413793103448 ];
+ReportFile1.RelativeZOrder = 190;
+ReportFile1.Maximized = false;
+ReportFile1.Filename = 'ReportFile1.txt';
+ReportFile1.Precision = 10;
+ReportFile1.Add = {GEOsat.ElapsedDays, GEOsat.Earth.Longitude, GEOsat.Earth.Latitude, GEOsat.EarthTODEq.INC, GEOsat.EarthTODEq.RAAN};
+ReportFile1.WriteHeaders = true;
+ReportFile1.LeftJustify = On;
+ReportFile1.ZeroFill = Off;
+ReportFile1.FixedWidth = true;
+ReportFile1.Delimiter = ' ';
+ReportFile1.ColumnWidth = 23;
+ReportFile1.WriteReport = true;
+ReportFile1.AppendToExistingFile = false;
+
+%----------------------------------------
+%---------- User Objects
+%----------------------------------------
+
+Create OpenFramesView DefaultOrbitView_View;
+DefaultOrbitView_View.ViewFrame = CoordinateSystem;
+DefaultOrbitView_View.ViewTrajectory = Off;
+DefaultOrbitView_View.InertialFrame = Off;
+DefaultOrbitView_View.SetDefaultLocation = On;
+DefaultOrbitView_View.DefaultEye = [ 30000 0 0 ];
+DefaultOrbitView_View.DefaultCenter = [ 0 0 0 ];
+DefaultOrbitView_View.DefaultUp = [ 0 0 1 ];
+DefaultOrbitView_View.SetCurrentLocation = On;
+DefaultOrbitView_View.CurrentEye = [ 62844.97454862888 -29761.33812011144 43836.9831627688 ];
+DefaultOrbitView_View.CurrentCenter = [ -7.275957614183426e-12 1.091393642127514e-11 -7.275957614183426e-12 ];
+DefaultOrbitView_View.CurrentUp = [ -0.5506715178749371 0.06316399328345201 0.8323287747962345 ];
+DefaultOrbitView_View.FOVy = 45;
+
+
+%----------------------------------------
+%---------- Mission Sequence
+%----------------------------------------
+
+BeginMissionSequence;
+Propagate DefaultProp(GEOsat) {GEOsat.ElapsedDays = 30};

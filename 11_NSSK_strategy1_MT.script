@@ -1,0 +1,300 @@
+%General Mission Analysis Tool(GMAT) Script
+%Created: 2026-09-15 21:12:24
+
+
+%----------------------------------------
+%---------- Spacecraft
+%----------------------------------------
+
+Create Spacecraft GEOsat;
+GEOsat.DateFormat = UTCGregorian;
+GEOsat.Epoch = '04 Dec 2024 00:00:00.000';
+GEOsat.CoordinateSystem = EarthTODEq;
+GEOsat.DisplayStateType = Keplerian;
+GEOsat.SMA = 42164.16900000002;
+GEOsat.ECC = 0.0001000000000013802;
+GEOsat.INC = 0.001000000037099899;
+GEOsat.RAAN = 73.30000000009635;
+GEOsat.AOP = 360;
+GEOsat.TA = 359.9999987925818;
+GEOsat.DryMass = 1760;
+GEOsat.Cd = 2.2;
+GEOsat.Cr = 1.4;
+GEOsat.DragArea = 15;
+GEOsat.SRPArea = 25;
+GEOsat.SPADDragScaleFactor = 1;
+GEOsat.SPADSRPScaleFactor = 1;
+GEOsat.AtmosDensityScaleFactor = 1;
+GEOsat.ExtendedMassPropertiesModel = 'None';
+GEOsat.Tanks = {ChemicalTank1};
+GEOsat.NAIFId = -10000001;
+GEOsat.NAIFIdReferenceFrame = -9000001;
+GEOsat.OrbitColor = Red;
+GEOsat.TargetColor = Teal;
+GEOsat.OrbitErrorCovariance = [ 1e+70 0 0 0 0 0 ; 0 1e+70 0 0 0 0 ; 0 0 1e+70 0 0 0 ; 0 0 0 1e+70 0 0 ; 0 0 0 0 1e+70 0 ; 0 0 0 0 0 1e+70 ];
+GEOsat.CdSigma = 1e+70;
+GEOsat.CrSigma = 1e+70;
+GEOsat.Id = 'SatId';
+GEOsat.Attitude = CoordinateSystemFixed;
+GEOsat.SPADSRPInterpolationMethod = Bilinear;
+GEOsat.SPADSRPScaleFactorSigma = 1e+70;
+GEOsat.SPADDragInterpolationMethod = Bilinear;
+GEOsat.SPADDragScaleFactorSigma = 1e+70;
+GEOsat.AtmosDensityScaleFactorSigma = 1e+70;
+GEOsat.ModelFile = 'aura.3ds';
+GEOsat.ModelOffsetX = 0;
+GEOsat.ModelOffsetY = 0;
+GEOsat.ModelOffsetZ = 0;
+GEOsat.ModelRotationX = 0;
+GEOsat.ModelRotationY = 0;
+GEOsat.ModelRotationZ = 0;
+GEOsat.ModelScale = 1;
+GEOsat.AttitudeDisplayStateType = 'Quaternion';
+GEOsat.AttitudeRateDisplayStateType = 'AngularVelocity';
+GEOsat.AttitudeCoordinateSystem = EarthMJ2000Eq;
+GEOsat.EulerAngleSequence = '321';
+
+%----------------------------------------
+%---------- Hardware Components
+%----------------------------------------
+
+Create ChemicalTank ChemicalTank1;
+ChemicalTank1.DirectionX = 0;
+ChemicalTank1.DirectionY = 0;
+ChemicalTank1.DirectionZ = 1;
+ChemicalTank1.SecondDirectionX = 0;
+ChemicalTank1.SecondDirectionY = -1;
+ChemicalTank1.SecondDirectionZ = 0;
+ChemicalTank1.HWOriginInBCSX = 0;
+ChemicalTank1.HWOriginInBCSY = 0;
+ChemicalTank1.HWOriginInBCSZ = 0;
+ChemicalTank1.AllowNegativeFuelMass = false;
+ChemicalTank1.FuelMass = 400;
+ChemicalTank1.FuelCenterOfMassX = 0;
+ChemicalTank1.FuelCenterOfMassY = 0;
+ChemicalTank1.FuelCenterOfMassZ = 0;
+ChemicalTank1.FuelMomentOfInertiaXX = 99;
+ChemicalTank1.FuelMomentOfInertiaXY = 0;
+ChemicalTank1.FuelMomentOfInertiaXZ = 0;
+ChemicalTank1.FuelMomentOfInertiaYY = 99;
+ChemicalTank1.FuelMomentOfInertiaYZ = 0;
+ChemicalTank1.FuelMomentOfInertiaZZ = 99;
+ChemicalTank1.Pressure = 1500;
+ChemicalTank1.Temperature = 20;
+ChemicalTank1.RefTemperature = 20;
+ChemicalTank1.Volume = 0.32;
+ChemicalTank1.FuelDensity = 1260;
+ChemicalTank1.PressureModel = PressureRegulated;
+
+
+
+
+
+
+
+
+
+
+%----------------------------------------
+%---------- ForceModels
+%----------------------------------------
+
+Create ForceModel DefaultProp_ForceModel;
+DefaultProp_ForceModel.CentralBody = Earth;
+DefaultProp_ForceModel.PrimaryBodies = {Earth};
+DefaultProp_ForceModel.PointMasses = {Luna, Sun};
+DefaultProp_ForceModel.Drag = None;
+DefaultProp_ForceModel.SRP = On;
+DefaultProp_ForceModel.RelativisticCorrection = Off;
+DefaultProp_ForceModel.ErrorControl = RSSStep;
+DefaultProp_ForceModel.GravityField.Earth.Degree = 2;
+DefaultProp_ForceModel.GravityField.Earth.Order = 2;
+DefaultProp_ForceModel.GravityField.Earth.StmLimit = 100;
+DefaultProp_ForceModel.GravityField.Earth.PotentialFile = 'JGM2.cof';
+DefaultProp_ForceModel.GravityField.Earth.TideModel = 'None';
+DefaultProp_ForceModel.SRP.Flux = 1367;
+DefaultProp_ForceModel.SRP.SRPModel = Spherical;
+DefaultProp_ForceModel.SRP.Nominal_Sun = 149597870.691;
+
+%----------------------------------------
+%---------- Propagators
+%----------------------------------------
+
+Create Propagator DefaultProp;
+DefaultProp.FM = DefaultProp_ForceModel;
+DefaultProp.Type = RungeKutta89;
+DefaultProp.InitialStepSize = 60;
+DefaultProp.Accuracy = 1e-12;
+DefaultProp.MinStep = 0.001;
+DefaultProp.MaxStep = 2700;
+DefaultProp.MaxStepAttempts = 50;
+DefaultProp.StopIfAccuracyIsViolated = true;
+
+%----------------------------------------
+%---------- Burns
+%----------------------------------------
+
+Create ImpulsiveBurn Burn_NS;
+Burn_NS.CoordinateSystem = Local;
+Burn_NS.Origin = Earth;
+Burn_NS.Axes = VNB;
+Burn_NS.Element1 = 0;
+Burn_NS.Element2 = 0;
+Burn_NS.Element3 = 0;
+Burn_NS.DecrementMass = true;
+Burn_NS.Tank = {ChemicalTank1};
+Burn_NS.Isp = 290;
+Burn_NS.GravitationalAccel = 9.81;
+
+%----------------------------------------
+%---------- Coordinate Systems
+%----------------------------------------
+
+Create CoordinateSystem EarthTODEq;
+EarthTODEq.Origin = Earth;
+EarthTODEq.Axes = TODEq;
+
+%----------------------------------------
+%---------- Solvers
+%----------------------------------------
+
+Create DifferentialCorrector DefaultDC;
+DefaultDC.ShowProgress = true;
+DefaultDC.ReportStyle = Normal;
+DefaultDC.ReportFile = 'DifferentialCorrectorDefaultDC.data';
+DefaultDC.MaximumIterations = 25;
+DefaultDC.DerivativeMethod = ForwardDifference;
+DefaultDC.Algorithm = NewtonRaphson;
+
+%----------------------------------------
+%---------- Subscribers
+%----------------------------------------
+
+Create XYPlot Lat_plot;
+Lat_plot.SolverIterations = Current;
+Lat_plot.UpperLeft = [ 0.5029411764705882 0.4525862068965517 ];
+Lat_plot.Size = [ 0.5005882352941177 0.4504310344827586 ];
+Lat_plot.RelativeZOrder = 240;
+Lat_plot.Maximized = false;
+Lat_plot.XVariable = GEOsat.ElapsedDays;
+Lat_plot.YVariables = {GEOsat.Earth.Latitude};
+Lat_plot.ShowGrid = true;
+Lat_plot.ShowPlot = true;
+
+Create XYPlot Lon_plot;
+Lon_plot.SolverIterations = Current;
+Lon_plot.UpperLeft = [ 0.5788235294117647 0.009698275862068966 ];
+Lon_plot.Size = [ 0.4005882352941176 0.4224137931034483 ];
+Lon_plot.RelativeZOrder = 263;
+Lon_plot.Maximized = false;
+Lon_plot.XVariable = GEOsat.ElapsedDays;
+Lon_plot.YVariables = {GEOsat.Earth.Longitude};
+Lon_plot.ShowGrid = true;
+Lon_plot.ShowPlot = true;
+
+Create XYPlot INC;
+INC.SolverIterations = Current;
+INC.UpperLeft = [ 0.005882352941176471 -0.004310344827586207 ];
+INC.Size = [ 0.5641176470588235 0.4342672413793103 ];
+INC.RelativeZOrder = 232;
+INC.Maximized = false;
+INC.XVariable = GEOsat.ElapsedDays;
+INC.YVariables = {GEOsat.EarthTODEq.INC};
+INC.ShowGrid = true;
+INC.ShowPlot = true;
+
+Create XYPlot RAAN;
+RAAN.SolverIterations = Current;
+RAAN.UpperLeft = [ -0.007058823529411765 0.4353448275862069 ];
+RAAN.Size = [ 0.5005882352941177 0.365301724137931 ];
+RAAN.RelativeZOrder = 236;
+RAAN.Maximized = false;
+RAAN.XVariable = GEOsat.ElapsedDays;
+RAAN.YVariables = {GEOsat.EarthTODEq.RAAN};
+RAAN.ShowGrid = true;
+RAAN.ShowPlot = true;
+
+Create ReportFile DV_report;
+DV_report.SolverIterations = Current;
+DV_report.UpperLeft = [ 0.1154562383612663 0.2047413793103448 ];
+DV_report.Size = [ 0.5983860955927995 0.7963362068965517 ];
+DV_report.RelativeZOrder = 1528;
+DV_report.Maximized = false;
+DV_report.Filename = 'ReportFile1.txt';
+DV_report.Precision = 16;
+DV_report.WriteHeaders = true;
+DV_report.LeftJustify = On;
+DV_report.ZeroFill = Off;
+DV_report.FixedWidth = true;
+DV_report.Delimiter = ' ';
+DV_report.ColumnWidth = 23;
+DV_report.WriteReport = true;
+DV_report.AppendToExistingFile = false;
+
+Create ReportFile ReportFile1;
+ReportFile1.SolverIterations = Current;
+ReportFile1.UpperLeft = [ -0.002941176470588235 0.7564655172413793 ];
+ReportFile1.Size = [ 0.5988235294117648 0.2661637931034483 ];
+ReportFile1.RelativeZOrder = 544;
+ReportFile1.Maximized = false;
+ReportFile1.Filename = 'ReportFile1.txt';
+ReportFile1.Precision = 10;
+ReportFile1.Add = {GEOsat.Earth.Latitude, GEOsat.Earth.Longitude};
+ReportFile1.WriteHeaders = true;
+ReportFile1.LeftJustify = On;
+ReportFile1.ZeroFill = Off;
+ReportFile1.FixedWidth = true;
+ReportFile1.Delimiter = ' ';
+ReportFile1.ColumnWidth = 23;
+ReportFile1.WriteReport = true;
+ReportFile1.AppendToExistingFile = false;
+
+%----------------------------------------
+%---------- Arrays, Variables, Strings
+%----------------------------------------
+Create Variable TotalDV;
+TotalDV = 0;
+
+
+
+
+
+
+
+
+%----------------------------------------
+%---------- User Objects
+%----------------------------------------
+
+Create OpenFramesView DefaultOrbitView_View;
+DefaultOrbitView_View.ViewFrame = CoordinateSystem;
+DefaultOrbitView_View.ViewTrajectory = Off;
+DefaultOrbitView_View.InertialFrame = Off;
+DefaultOrbitView_View.SetDefaultLocation = On;
+DefaultOrbitView_View.DefaultEye = [ 30000 0 0 ];
+DefaultOrbitView_View.DefaultCenter = [ 0 0 0 ];
+DefaultOrbitView_View.DefaultUp = [ 0 0 1 ];
+DefaultOrbitView_View.SetCurrentLocation = On;
+DefaultOrbitView_View.CurrentEye = [ 19526.48098362796 -78435.42032072527 14950.26906237668 ];
+DefaultOrbitView_View.CurrentCenter = [ -1.455191522836685e-11 4.365574568510056e-11 -3.637978807091713e-12 ];
+DefaultOrbitView_View.CurrentUp = [ 0.4405858886928037 0.2727066014998837 0.855286609379076 ];
+DefaultOrbitView_View.FOVy = 45;
+
+
+%----------------------------------------
+%---------- Mission Sequence
+%----------------------------------------
+
+BeginMissionSequence;
+While GEOsat.ElapsedDays < 188
+   Propagate DefaultProp(GEOsat) {GEOsat.EarthTODEq.Z = 0};
+   If GEOsat.EarthTODEq.INC > 0.1
+      Target DefaultDC {SolveMode = Solve, ExitMode = DiscardAndContinue, ShowProgressWindow = true};
+         Vary DefaultDC(Burn_NS.Element2 = 0.01, {Perturbation = 0.0001, Lower = -0.02, Upper = 0.02, MaxStep = 0.2, AdditiveScaleFactor = 0.0, MultiplicativeScaleFactor = 1.0});
+         Maneuver Burn_NS(GEOsat);
+         Achieve DefaultDC(GEOsat.EarthTODEq.INC = 0.0001, {Tolerance = 0.00001});
+      EndTarget;  % For targeter DefaultDC
+      TotalDV = TotalDV + abs(Burn_NS.Element2) * 1000;
+      Report DV_report GEOsat.ElapsedDays TotalDV Burn_NS.Element2 GEOsat.ChemicalTank1.FuelMass;
+   EndIf;
+EndWhile;
