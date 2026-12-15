@@ -1,0 +1,11 @@
+# GMAT run outputs
+ReportFile*.txt
+DefaultReportFile*.txt
+DifferentialCorrector*.data
+
+# Office temporary files
+~$*
+
+# Windows
+Thumbs.db
+desktop.ini

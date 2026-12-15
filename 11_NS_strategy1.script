@@ -9,14 +9,14 @@
 Create Spacecraft GEOsat;
 GEOsat.DateFormat = UTCGregorian;
 GEOsat.Epoch = '04 Dec 2024 00:00:00.000';
-GEOsat.CoordinateSystem = EartTODEq;
+GEOsat.CoordinateSystem = EarthTODEq;
 GEOsat.DisplayStateType = Keplerian;
-GEOsat.SMA = 42164.16900000013;
-GEOsat.ECC = 0.0001000000000028833;
+GEOsat.SMA = 42164.16900000002;
+GEOsat.ECC = 0.0001000000000013802;
 GEOsat.INC = 0.001000000037099899;
-GEOsat.RAAN = 73.30000000003234;
+GEOsat.RAAN = 73.30000000009635;
 GEOsat.AOP = 360;
-GEOsat.TA = 0;
+GEOsat.TA = 359.9999987925818;
 GEOsat.DryMass = 1760;
 GEOsat.Cd = 2.2;
 GEOsat.Cr = 1.4;
@@ -93,6 +93,8 @@ ChemicalTank1.PressureModel = PressureRegulated;
 
 
 
+
+
 %----------------------------------------
 %---------- ForceModels
 %----------------------------------------
@@ -132,37 +134,37 @@ DefaultProp.StopIfAccuracyIsViolated = true;
 %---------- Burns
 %----------------------------------------
 
-Create ImpulsiveBurn BurnEW;
-BurnEW.CoordinateSystem = Local;
-BurnEW.Origin = Earth;
-BurnEW.Axes = VNB;
-BurnEW.Element1 = 0;
-BurnEW.Element2 = 0;
-BurnEW.Element3 = 0;
-BurnEW.DecrementMass = true;
-BurnEW.Tank = {ChemicalTank1};
-BurnEW.Isp = 290;
-BurnEW.GravitationalAccel = 9.81;
+Create ImpulsiveBurn Burn_NS;
+Burn_NS.CoordinateSystem = Local;
+Burn_NS.Origin = Earth;
+Burn_NS.Axes = VNB;
+Burn_NS.Element1 = 0;
+Burn_NS.Element2 = 0;
+Burn_NS.Element3 = 0;
+Burn_NS.DecrementMass = true;
+Burn_NS.Tank = {ChemicalTank1};
+Burn_NS.Isp = 290;
+Burn_NS.GravitationalAccel = 9.81;
 
 %----------------------------------------
 %---------- Coordinate Systems
 %----------------------------------------
 
-Create CoordinateSystem EartTODEq;
-EartTODEq.Origin = Earth;
-EartTODEq.Axes = TODEq;
+Create CoordinateSystem EarthTODEq;
+EarthTODEq.Origin = Earth;
+EarthTODEq.Axes = TODEq;
 
 %----------------------------------------
 %---------- Solvers
 %----------------------------------------
 
-Create DifferentialCorrector DC1;
-DC1.ShowProgress = true;
-DC1.ReportStyle = Normal;
-DC1.ReportFile = 'DifferentialCorrectorDC1.data';
-DC1.MaximumIterations = 25;
-DC1.DerivativeMethod = ForwardDifference;
-DC1.Algorithm = NewtonRaphson;
+Create DifferentialCorrector DefaultDC;
+DefaultDC.ShowProgress = true;
+DefaultDC.ReportStyle = Normal;
+DefaultDC.ReportFile = 'DifferentialCorrectorDefaultDC.data';
+DefaultDC.MaximumIterations = 25;
+DefaultDC.DerivativeMethod = ForwardDifference;
+DefaultDC.Algorithm = NewtonRaphson;
 
 %----------------------------------------
 %---------- Subscribers
@@ -170,9 +172,9 @@ DC1.Algorithm = NewtonRaphson;
 
 Create XYPlot Lat_plot;
 Lat_plot.SolverIterations = Current;
-Lat_plot.UpperLeft = [ 0.4788235294117647 0.4407327586206897 ];
+Lat_plot.UpperLeft = [ 0.5029411764705882 0.4525862068965517 ];
 Lat_plot.Size = [ 0.5005882352941177 0.4504310344827586 ];
-Lat_plot.RelativeZOrder = 1405;
+Lat_plot.RelativeZOrder = 240;
 Lat_plot.Maximized = false;
 Lat_plot.XVariable = GEOsat.ElapsedDays;
 Lat_plot.YVariables = {GEOsat.Earth.Latitude};
@@ -181,65 +183,79 @@ Lat_plot.ShowPlot = true;
 
 Create XYPlot Lon_plot;
 Lon_plot.SolverIterations = Current;
-Lon_plot.UpperLeft = [ 0.4823529411764706 0 ];
-Lon_plot.Size = [ 0.5005882352941177 0.4504310344827586 ];
-Lon_plot.RelativeZOrder = 1399;
+Lon_plot.UpperLeft = [ 0.5788235294117647 0.009698275862068966 ];
+Lon_plot.Size = [ 0.4005882352941176 0.4224137931034483 ];
+Lon_plot.RelativeZOrder = 263;
 Lon_plot.Maximized = false;
 Lon_plot.XVariable = GEOsat.ElapsedDays;
 Lon_plot.YVariables = {GEOsat.Earth.Longitude};
 Lon_plot.ShowGrid = true;
 Lon_plot.ShowPlot = true;
 
-Create XYPlot SNM;
-SNM.SolverIterations = Current;
-SNM.UpperLeft = [ -0.01294117647058824 0.003232758620689655 ];
-SNM.Size = [ 0.4776470588235294 0.4655172413793103 ];
-SNM.RelativeZOrder = 1375;
-SNM.Maximized = false;
-SNM.XVariable = GEOsat.ElapsedDays;
-SNM.YVariables = {GEOsat.Earth.SMA};
-SNM.ShowGrid = true;
-SNM.ShowPlot = true;
+Create XYPlot INC;
+INC.SolverIterations = Current;
+INC.UpperLeft = [ 0.005882352941176471 -0.004310344827586207 ];
+INC.Size = [ 0.5641176470588235 0.4342672413793103 ];
+INC.RelativeZOrder = 232;
+INC.Maximized = false;
+INC.XVariable = GEOsat.ElapsedDays;
+INC.YVariables = {GEOsat.EarthTODEq.INC};
+INC.ShowGrid = true;
+INC.ShowPlot = true;
 
-Create ReportFile DefaultReportFile1;
-DefaultReportFile1.SolverIterations = Current;
-DefaultReportFile1.UpperLeft = [ 0 0.4719827586206897 ];
-DefaultReportFile1.Size = [ 0.4641176470588235 0.7877155172413793 ];
-DefaultReportFile1.RelativeZOrder = 1412;
-DefaultReportFile1.Maximized = false;
-DefaultReportFile1.Filename = 'DefaultReportFile.txt';
-DefaultReportFile1.Precision = 16;
-DefaultReportFile1.WriteHeaders = true;
-DefaultReportFile1.LeftJustify = On;
-DefaultReportFile1.ZeroFill = Off;
-DefaultReportFile1.FixedWidth = true;
-DefaultReportFile1.Delimiter = ' ';
-DefaultReportFile1.ColumnWidth = 23;
-DefaultReportFile1.WriteReport = true;
-DefaultReportFile1.AppendToExistingFile = false;
+Create XYPlot RAAN;
+RAAN.SolverIterations = Current;
+RAAN.UpperLeft = [ -0.007058823529411765 0.4353448275862069 ];
+RAAN.Size = [ 0.5005882352941177 0.365301724137931 ];
+RAAN.RelativeZOrder = 236;
+RAAN.Maximized = false;
+RAAN.XVariable = GEOsat.ElapsedDays;
+RAAN.YVariables = {GEOsat.EarthTODEq.RAAN};
+RAAN.ShowGrid = true;
+RAAN.ShowPlot = true;
 
-Create ReportFile ReportFile2;
-ReportFile2.SolverIterations = Current;
-ReportFile2.UpperLeft = [ 0.27 0.2586206896551724 ];
-ReportFile2.Size = [ 0.5982352941176471 0.7963362068965517 ];
-ReportFile2.RelativeZOrder = 97;
-ReportFile2.Maximized = false;
-ReportFile2.Filename = 'ReportFile1.txt';
-ReportFile2.Precision = 16;
-ReportFile2.WriteHeaders = true;
-ReportFile2.LeftJustify = On;
-ReportFile2.ZeroFill = Off;
-ReportFile2.FixedWidth = true;
-ReportFile2.Delimiter = ' ';
-ReportFile2.ColumnWidth = 23;
-ReportFile2.WriteReport = true;
-ReportFile2.AppendToExistingFile = false;
+Create ReportFile DV_report;
+DV_report.SolverIterations = Current;
+DV_report.UpperLeft = [ 0.1154562383612663 0.2047413793103448 ];
+DV_report.Size = [ 0.5983860955927995 0.7963362068965517 ];
+DV_report.RelativeZOrder = 1528;
+DV_report.Maximized = false;
+DV_report.Filename = 'ReportFile1.txt';
+DV_report.Precision = 16;
+DV_report.WriteHeaders = true;
+DV_report.LeftJustify = On;
+DV_report.ZeroFill = Off;
+DV_report.FixedWidth = true;
+DV_report.Delimiter = ' ';
+DV_report.ColumnWidth = 23;
+DV_report.WriteReport = true;
+DV_report.AppendToExistingFile = false;
+
+Create ReportFile ReportFile1;
+ReportFile1.SolverIterations = Current;
+ReportFile1.UpperLeft = [ -0.002941176470588235 0.7564655172413793 ];
+ReportFile1.Size = [ 0.5988235294117648 0.2661637931034483 ];
+ReportFile1.RelativeZOrder = 544;
+ReportFile1.Maximized = false;
+ReportFile1.Filename = 'ReportFile1.txt';
+ReportFile1.Precision = 10;
+ReportFile1.Add = {GEOsat.Earth.Latitude, GEOsat.Earth.Longitude};
+ReportFile1.WriteHeaders = true;
+ReportFile1.LeftJustify = On;
+ReportFile1.ZeroFill = Off;
+ReportFile1.FixedWidth = true;
+ReportFile1.Delimiter = ' ';
+ReportFile1.ColumnWidth = 23;
+ReportFile1.WriteReport = true;
+ReportFile1.AppendToExistingFile = false;
 
 %----------------------------------------
 %---------- Arrays, Variables, Strings
 %----------------------------------------
-Create Variable TotalDV_EW;
-TotalDV_EW = 0;
+Create Variable TotalDV;
+TotalDV = 0;
+
+
 
 
 
@@ -259,9 +275,9 @@ DefaultOrbitView_View.DefaultEye = [ 30000 0 0 ];
 DefaultOrbitView_View.DefaultCenter = [ 0 0 0 ];
 DefaultOrbitView_View.DefaultUp = [ 0 0 1 ];
 DefaultOrbitView_View.SetCurrentLocation = On;
-DefaultOrbitView_View.CurrentEye = [ 62708.14863378905 -29807.97124125731 44000.9330688939 ];
-DefaultOrbitView_View.CurrentCenter = [ -4.365574568510056e-11 1.818989403545856e-11 7.275957614183426e-12 ];
-DefaultOrbitView_View.CurrentUp = [ -0.5521878537162549 0.06525826846487126 0.8311617968874671 ];
+DefaultOrbitView_View.CurrentEye = [ 19526.48098362796 -78435.42032072527 14950.26906237668 ];
+DefaultOrbitView_View.CurrentCenter = [ -1.455191522836685e-11 4.365574568510056e-11 -3.637978807091713e-12 ];
+DefaultOrbitView_View.CurrentUp = [ 0.4405858886928037 0.2727066014998837 0.855286609379076 ];
 DefaultOrbitView_View.FOVy = 45;
 
 
@@ -270,24 +286,15 @@ DefaultOrbitView_View.FOVy = 45;
 %----------------------------------------
 
 BeginMissionSequence;
-While GEOsat.ElapsedDays < 360
-   Propagate DefaultProp(GEOsat) {GEOsat.EartTODEq.Z = 0};
-   If GEOsat.Earth.Longitude > 0.5 & GEOsat.Earth.SMA < 42167.5
-      Target DC1 {SolveMode = Solve, ExitMode = DiscardAndContinue, ShowProgressWindow = true};
-         Vary DC1(BurnEW.Element1 = 0.0002, {Perturbation = 1e-5, Lower = -0.005, Upper = 0.005, MaxStep = 0.001, AdditiveScaleFactor = 0.0, MultiplicativeScaleFactor = 1.0});
-         Maneuver BurnEW(GEOsat);
-         Achieve DC1(GEOsat.Earth.SMA = 42169.169, {Tolerance = 1e-3});
-      EndTarget;  % For targeter DC1
-      TotalDV_EW = TotalDV_EW + abs(BurnEW.Element1) * 1000;
-      Report DefaultReportFile1 GEOsat.ElapsedDays BurnEW.Element1 TotalDV_EW;
-   EndIf;
-   If 'If2' GEOsat.Earth.Longitude < -0.5 & GEOsat.Earth.SMA > 42166.5
-      Target DC1 {SolveMode = Solve, ExitMode = DiscardAndContinue, ShowProgressWindow = true};
-         Vary DC1(BurnEW.Element1 = 0.0002, {Perturbation = 1e-5, Lower = -0.005, Upper = 0.005, MaxStep = 0.001, AdditiveScaleFactor = 0.0, MultiplicativeScaleFactor = 1.0});
-         Maneuver BurnEW(GEOsat);
-         Achieve DC1(GEOsat.Earth.SMA = 42165.3, {Tolerance = 1e-3});
-      EndTarget;  % For targeter DC1
-      TotalDV_EW = TotalDV_EW + abs(BurnEW.Element1) * 1000;
-      Report DefaultReportFile1 GEOsat.ElapsedDays BurnEW.Element1 TotalDV_EW;
+While GEOsat.ElapsedDays < 365
+   Propagate DefaultProp(GEOsat) {GEOsat.EarthTODEq.Z = 0};
+   If GEOsat.EarthTODEq.INC > 0.1
+      Target DefaultDC {SolveMode = Solve, ExitMode = DiscardAndContinue, ShowProgressWindow = true};
+         Vary DefaultDC(Burn_NS.Element2 = 0.01, {Perturbation = 0.0001, Lower = -0.02, Upper = 0.02, MaxStep = 0.2, AdditiveScaleFactor = 0.0, MultiplicativeScaleFactor = 1.0});
+         Maneuver Burn_NS(GEOsat);
+         Achieve DefaultDC(GEOsat.EarthTODEq.INC = 0.0001, {Tolerance = 0.00001});
+      EndTarget;  % For targeter DefaultDC
+      TotalDV = TotalDV + abs(Burn_NS.Element2) * 1000;
+      Report DV_report GEOsat.ElapsedDays TotalDV Burn_NS.Element2 GEOsat.ChemicalTank1.FuelMass;
    EndIf;
 EndWhile;
