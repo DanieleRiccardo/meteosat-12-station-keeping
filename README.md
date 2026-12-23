@@ -7,7 +7,7 @@
 | **Author** | Daniele Riccardo |
 | **Course** | Space Flight Dynamics — Prof. Fasano, Prof. Opromolla — A.Y. 2025/2026 |
 | **Software** | NASA GMAT R2026a |
-| **Content** | 15 GMAT scripts (one per simulated case) and the project presentation |
+| **Content** | 15 GMAT scripts (one per simulated case), two Python scripts and the project presentation |
 
 The study follows Meteosat-12 from its nominal geostationary slot to the end of its
 life: first the signature of each injection error, then the perturbations that move
@@ -144,7 +144,28 @@ No manoeuvres; JGM-2 2×2 + Sun + Luna, SRP off; about 20075 days (55 years).
 *Expected:* inclination rising to about 15° after some 27 years and back to about 0°
 after some 53 years; RAAN from 90° to 0° at the maximum of i, then towards 270°.
 
-## 4. Notes
+## 4. Python
+
+The study is being rewritten in Python, one force at a time.
+
+**[`python/two_bodies.py`](python/two_bodies.py)**
+Two-body motion on the nominal GEO orbit over one period, integrated with DOP853
+(relative tolerance 1e-12).
+*Result:* the orbit closes to 0.09 mm; energy and angular momentum are conserved to
+about 2e-14.
+
+**[`python/j2_propagation.py`](python/j2_propagation.py)**
+Adds J2 and measures the drift of the ascending node on a circular orbit at
+a = 7000 km and i = 51.6°, over 3 days.
+*Result:* −4.487 °/day against −4.469 °/day from the first-order analytical formula, a
+0.4% difference. It stays the same when the tolerance goes from 1e-9 to 1e-12, so it
+does not come from the integrator.
+
+Next steps: Sun, Moon and impulsive manoeuvres. The scripts need `numpy`, `scipy` and
+`matplotlib`, and run from the `python` folder with `python two_bodies.py` or
+`python j2_propagation.py`.
+
+## 5. Notes
 
 - Mass and SRP area are estimates from public data: 3760 kg at launch, about 2 t of
   propellant, about 400 kg reserved for station-keeping.
